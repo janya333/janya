@@ -1,0 +1,8 @@
+const menu=document.querySelector('.menu'),nav=document.querySelector('#nav');
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu.setAttribute('aria-expanded','false');nav.classList.remove('open');menu.focus()}});
+const cat=document.querySelector('#cat-button'),note=document.querySelector('#cat-note');let timer;let pets=0;const messages=['Purr! Thanks for the head scratch.','A little study break never hurt.','Meow! Back to discovering things.','You made my day. ♡'];
+cat.addEventListener('click',()=>{cat.classList.add('petted');note.textContent=messages[pets++%messages.length];clearTimeout(timer);timer=setTimeout(()=>cat.classList.remove('petted'),1000)});
+document.querySelector('#copy-email').addEventListener('click',async()=>{const status=document.querySelector('#copy-status');try{await navigator.clipboard.writeText('janya@ucsb.edu');status.textContent='Email address copied!'}catch{status.textContent='Email: janya@ucsb.edu'}});
+const signal=document.querySelector('#signal'),ctx=signal.getContext('2d');if(ctx){ctx.strokeStyle='#61836a';ctx.lineWidth=2.5;for(let row=0;row<3;row++){ctx.beginPath();for(let x=0;x<600;x++){const y=45+row*55+Math.sin(x*.08+row)*8+Math.sin(x*.31+row*2)*4+Math.sin(x*.65)*2+(Math.exp(-Math.pow((x-310+row*15)/18,2))*Math.sin(x*.4)*24);if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}}
